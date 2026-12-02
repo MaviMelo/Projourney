@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use Illuminate\Http\RedirectResponse;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
@@ -9,6 +10,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Laravel\Socialite\Facades\Socialite;
+use Illuminate\Support\Str;
 use App\Models\User;
 
 class AuthController extends Controller
@@ -33,7 +36,7 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
             'birth_date' => $request->birth_date,
             'phone' => $request->phone,
-            'avatar'     => 'perfis/imagemPerfil.png',
+            'avatar' => 'perfis/imagemPerfil.png',
         ]);
 
         Auth::login($user);
@@ -196,5 +199,53 @@ class AuthController extends Controller
             // 'message' => 'Seja sempre bem vindo.',
             'user' => $user,
         ], 200);
+    }
+
+    // Redireciona o navegador para a tela de consentimento do Google
+    public function redirectToGoogle()
+    {
+        return Socialite::driver('google')
+            ->stateless()
+            ->redirect();
+    }
+
+    /**
+     * Handle Google OAuth callback, link/create user, and authenticate.
+     */
+    public function handleGoogleCallback(Request $request): RedirectResponse
+    {
+        $frontendUrl = rtrim(config('app.frontend_url', 'http://localhost:8080/spa'), '/');
+
+        try {
+            $googleUser = Socialite::driver('google')->stateless()->user();
+        } catch (\Exception $e) {
+            return redirect($frontendUrl . '/login?error=oauth_failed');
+        }
+
+        $user = User::where('email', $googleUser->getEmail())->first();
+
+        if ($user) {
+            // Usuário já existe: preserva avatar e senha atuais, apenas garante o vínculo com o Google
+            if (!$user->google_id) {
+                $user->update([
+                    'google_id' => $googleUser->getId(),
+                    'email_verified_at' => $user->email_verified_at ?? now(),
+                ]);
+            }
+        } else {
+            // Usuário novo: cria a conta
+            $user = User::create([
+                'name' => $googleUser->getName(),
+                'email' => $googleUser->getEmail(),
+                'google_id' => $googleUser->getId(),
+                'avatar' => 'perfis/imagemPerfil.png',
+                'email_verified_at' => now(),
+            ]);
+        }
+
+        Auth::guard('web')->login($user);
+        $request->session()->regenerate();
+
+        return redirect($frontendUrl . '/dashboard');
     }
 }

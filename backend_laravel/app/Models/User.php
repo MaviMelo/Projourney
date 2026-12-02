@@ -14,9 +14,8 @@ use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'email', 'password', 'birth_date', 'phone', 'role', 'avatar'])]
+#[Fillable(['name', 'email', 'password','google_id', 'email_verified_at', 'birth_date', 'phone', 'role', 'avatar'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token', 'created_at', 'updated_at'])]
-
 class User extends Authenticatable implements PasskeyUser
 {
     /** @use HasFactory<UserFactory> */
