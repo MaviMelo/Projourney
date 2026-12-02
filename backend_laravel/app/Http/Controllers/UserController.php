@@ -42,7 +42,7 @@ class UserController extends Controller
     public function indexCollaborators()
     {
         $user = Auth::user();
-        // Gate: Only root 
+        // Gate: Only root
         Gate::authorize('manage-users', $user);
 
         $users = User::whereIn('role', ['root', 'admin'])->latest()->paginate(15);
