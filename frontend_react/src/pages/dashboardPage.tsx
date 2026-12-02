@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { User, Mail, Calendar, Phone, Shield, Save, Trash2, AlertCircle, CheckCircle, Edit3, X, Camera } from 'lucide-react';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, initCsrf } from '@/lib/api';
 import ParticleBackground from "@/components/effects/particleBackground";
 import { useNavigate } from 'react-router-dom';
+import { Eye, EyeOff } from 'lucide-react';
 
 interface UserData {
     id: number;
@@ -26,6 +27,8 @@ export default function DashboardPage() {
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
     const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
     const [modalError, setModalError] = useState<string | null>(null);
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     // Estados para o upload e preview do avatar
     const [avatarFile, setAvatarFile] = useState<File | null>(null);
@@ -48,11 +51,21 @@ export default function DashboardPage() {
 
     const fetchUser = async () => {
         setLoading(true);
+        await initCsrf();
+
         const response = await apiFetch<{ data: UserData }>('/user');
         
         if (response.status === 'success' && response.data?.data) {
             const userData = response.data.data;
             setUser(userData);
+
+      // Hidrata o localStorage para o restante do SPA reconhecer o login
+        localStorage.setItem('loggedUser', JSON.stringify({
+            id: userData.id,
+            name: userData.name,
+            email: userData.email,
+        }));
+
             setFormData({
                 name: userData.name || '',
                 email: userData.email || '',
@@ -62,7 +75,8 @@ export default function DashboardPage() {
                 phone: userData.phone || '',
             });
         } else {
-            setMessage({ type: 'error', text: response.message || 'Erro ao carregar dados do usuário.' });
+          localStorage.removeItem('loggedUser');
+          navigate('/login');
         }
         setLoading(false);
     };
@@ -361,13 +375,20 @@ export default function DashboardPage() {
                                     <div className="relative">
                                         <Shield className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                                         <input
-                                            type="password"
+                                            type={showPassword ? "text" : "password"}
                                             name="password"
                                             value={formData.password}
                                             onChange={handleChange}
                                             placeholder="••••••••"
-                                            className="w-full bg-slate-950/50 border border-slate-700/60 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
+                                            className="w-full bg-slate-950/50 border border-slate-700/60 rounded-xl pl-10 pr-10 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
                                         />
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowPassword(!showPassword)}
+                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition-colors"
+                                        >
+                                            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                        </button>
                                     </div>
                                 </div>
 
@@ -376,13 +397,20 @@ export default function DashboardPage() {
                                     <div className="relative">
                                         <Shield className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                                         <input
-                                            type="password"
+                                            type={showConfirmPassword ? "text" : "password"}
                                             name="confirmPassword"
                                             value={formData.confirmPassword}
                                             onChange={handleChange}
                                             placeholder="••••••••"
-                                            className="w-full bg-slate-950/50 border border-slate-700/60 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
+                                            className="w-full bg-slate-950/50 border border-slate-700/60 rounded-xl pl-10 pr-10 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
                                         />
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition-colors"
+                                        >
+                                            {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                        </button>
                                     </div>
                                 </div>
                             </div>

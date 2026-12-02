@@ -1,6 +1,24 @@
 import { BASE_URL } from '@/config/api';
+export { BASE_URL };
 
 const API_BASE = BASE_URL.replace(/\/api$/, '');
+
+// ── Types ───────────────────────────────────────────────────────────────────────
+
+export interface User {
+    id: number;
+    name: string;
+    email: string;
+    avatar_url?: string;
+}
+
+export type ApiStatus = 'success' | 'error';
+
+interface ApiResponse<T = unknown> {
+    data?: T;
+    message?: string;
+    status: ApiStatus;
+}
 
 // ── Cookie helpers ──────────────────────────────────────────────────────────────
 
@@ -37,14 +55,6 @@ export async function initAuth(): Promise<void> {
 
 // ── Generic API fetch (session-based, no Bearer token) ─────────────────────────
 
-export type ApiStatus = 'success' | 'error';
-
-interface ApiResponse<T = unknown> {
-    data?: T;
-    message?: string;
-    status: ApiStatus;
-}
-
 export async function apiFetch<T = unknown>(
     endpoint: string,
     options: RequestInit = {}
@@ -73,7 +83,23 @@ export async function apiFetch<T = unknown>(
 
 // ── Auth endpoints ─────────────────────────────────────────────────────────────
 
-export async function login(email: string, password: string): Promise<ApiResponse<{ user: { id: number; name: string; email: string } }>> {
+export async function syncSessionUser(): Promise<User | null> {
+    try {
+        const response = await apiFetch<{ user: User }>('/profile');
+
+        if (response.status === 'success' && response.data?.user) {
+            localStorage.setItem('loggedUser', JSON.stringify(response.data.user));
+            return response.data.user;
+        }
+    } catch {
+        // Ignora erro de rede/JSON e limpa o cache local abaixo
+    }
+
+    localStorage.removeItem('loggedUser');
+    return null;
+}
+
+export async function login(email: string, password: string): Promise<ApiResponse<{ user: User }>> {
     const response = await fetch(`${BASE_URL}/login`, {
         method: 'POST',
         headers: {
@@ -101,8 +127,7 @@ export async function register(
     passwordConfirmation: string,
     birthDate?: string,
     phoneNumber?: string
-): Promise<ApiResponse<{ user: { id: number; name: string; email: string } }>> {
-    
+): Promise<ApiResponse<{ user: User }>> {
     const response = await fetch(`${BASE_URL}/register`, {
         method: 'POST',
         headers: {
@@ -117,7 +142,7 @@ export async function register(
             password, 
             password_confirmation: passwordConfirmation,
             birth_date: birthDate || null,
-            phone_number: phoneNumber || null
+            phone: phoneNumber || null
         }),
     });
 
