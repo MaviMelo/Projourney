@@ -150,7 +150,7 @@ export default function ParticleBackground(): JSX.Element {
         const color1 = isLight ? "214, 98%, 46%" : "61, 100%, 86%";
         const color2 = isLight ? "0, 0%, 0%" : "0, 0%, 100%";
         const color3 = isLight ? "0, 0%, 0%" : "0, 0%, 100%"; // Cor das linhas
-        const color4 = isLight ? "0, 0%, 0%" : "0, 0%, 100%"; // Cor da linha do mouse
+        const color4 = isLight ? "0, 0%, 60%" : "0, 0%, 100%"; // Cor da linha do mouse
 
         const lineOpacityMax = isLight ? 0.10 : 0.15; 
         const mouseLineOpacityMax = isLight ? 0.5 : 0.15; 

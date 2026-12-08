@@ -30,6 +30,7 @@ export default function DashboardPage() {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
+
     // Estados para o upload e preview do avatar
     const [avatarFile, setAvatarFile] = useState<File | null>(null);
     const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
@@ -37,6 +38,7 @@ export default function DashboardPage() {
     const [formData, setFormData] = useState({
         name: '',
         email: '',
+        confirmEmail: '',
         password: '',
         confirmPassword: '',
         birth_date: '',
@@ -45,7 +47,7 @@ export default function DashboardPage() {
 
     const getAvatarSrc = (userData: UserData | null) => {
         if (userData?.avatar_url) return userData.avatar_url;
-        const path = userData?.avatar || 'perfis/imagemPerfil.png';
+        const path = userData?.avatar || 'perfis/default_image.jpg';
         return `${STORAGE_URL}/storage/${path}`;
     };
 
@@ -54,29 +56,30 @@ export default function DashboardPage() {
         await initCsrf();
 
         const response = await apiFetch<{ data: UserData }>('/user');
-        
+
         if (response.status === 'success' && response.data?.data) {
             const userData = response.data.data;
             setUser(userData);
 
-      // Hidrata o localStorage para o restante do SPA reconhecer o login
-        localStorage.setItem('loggedUser', JSON.stringify({
-            id: userData.id,
-            name: userData.name,
-            email: userData.email,
-        }));
+            // Hidrata o localStorage para o restante do SPA reconhecer o login
+            localStorage.setItem('loggedUser', JSON.stringify({
+                id: userData.id,
+                name: userData.name,
+                email: userData.email,
+            }));
 
             setFormData({
                 name: userData.name || '',
                 email: userData.email || '',
+                confirmEmail: userData.email || '',
                 password: '',
                 confirmPassword: '',
                 birth_date: userData.birth_date || '',
                 phone: userData.phone || '',
             });
         } else {
-          localStorage.removeItem('loggedUser');
-          navigate('/login');
+            localStorage.removeItem('loggedUser');
+            navigate('/login');
         }
         setLoading(false);
     };
@@ -126,6 +129,11 @@ export default function DashboardPage() {
     const handleUpdate = async (e: React.FormEvent) => {
         e.preventDefault();
         setModalError(null);
+
+        if (formData.email !== formData.confirmEmail) {
+            setModalError('O email e confirmação de email digitados não coincidem.')
+            return;
+        }
 
         if (formData.password || formData.confirmPassword) {
             if (formData.password !== formData.confirmPassword) {
@@ -225,11 +233,10 @@ export default function DashboardPage() {
 
                 {/* Feedback Messages */}
                 {message && (
-                    <div className={`flex items-center gap-3 p-4 rounded-xl border mb-6 ${
-                        message.type === 'success' 
-                            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' 
-                            : 'bg-rose-500/10 border-rose-500/30 text-rose-400'
-                    }`}>
+                    <div className={`flex items-center gap-3 p-4 rounded-xl border mb-6 ${message.type === 'success'
+                        ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                        : 'bg-rose-500/10 border-rose-500/30 text-rose-400'
+                        }`}>
                         {message.type === 'success' ? <CheckCircle size={20} /> : <AlertCircle size={20} />}
                         <span className="text-sm font-medium">{message.text}</span>
                     </div>
@@ -238,7 +245,7 @@ export default function DashboardPage() {
                 {/* Exibição dos Dados */}
                 <div className="bg-slate-900/60 backdrop-blur-md border border-slate-800 rounded-2xl p-6 mb-8">
                     <h2 className="text-lg font-semibold text-white border-b border-slate-800 pb-3 mb-6">Informações Pessoais</h2>
-                    
+
                     {user && (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
                             <div className="space-y-1">
@@ -267,10 +274,26 @@ export default function DashboardPage() {
                     )}
                 </div>
 
-                {/* Zona de Perigo */}
+                {/* Exclusão de conta/perfil */}
+                <div className="warningAlert">
+                    <div>
+                        <h3 className=""> ⚠️ Cadastros com conta do Google:</h3>
+                        <p className="">
+                            Para cadastros realizados com autenticação via contas do Google, é necessário criar sua senha. Caso ainda não tenha uma senha, você pode criá-la no campo 'Nova Senha' do formuláeio 
+                            <a
+                                onClick={() => setIsEditModalOpen(true)}
+                                className="linkGreen2"
+                            >
+                                '🖉 Editar Perfil'
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                {/* Exclusão de conta/perfil */}
                 <div className="bg-rose-950/20 border border-rose-500/20 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
-                        <h3 className="text-rose-400 font-semibold text-base">Zona de Perigo</h3>
+                        <h3 className="text-rose-400 font-semibold text-base">Exclir Conta</h3>
                         <p className="text-slate-400 text-xs mt-1">Ao deletar sua conta, todos os seus dados e acessos serão desativados permanentemente.</p>
                     </div>
                     <button
@@ -281,6 +304,7 @@ export default function DashboardPage() {
                         Deletar Minha Conta
                     </button>
                 </div>
+
             </main>
 
             {/* Modal de Atualização */}
@@ -363,6 +387,19 @@ export default function DashboardPage() {
                                         type="email"
                                         name="email"
                                         value={formData.email}
+                                        onChange={handleChange}
+                                        className="w-full bg-slate-950/50 border border-slate-700/60 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition-colors"
+                                    />
+                                </div>
+                            </div>
+                            <div>
+                                <label className="block text-xs font-medium text-slate-300 mb-1.5">Confirme o Endereço de E-mail</label>
+                                <div className="relative">
+                                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                                    <input
+                                        type="email"
+                                        name="confirmEmail"
+                                        value={formData.confirmEmail}
                                         onChange={handleChange}
                                         className="w-full bg-slate-950/50 border border-slate-700/60 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition-colors"
                                     />

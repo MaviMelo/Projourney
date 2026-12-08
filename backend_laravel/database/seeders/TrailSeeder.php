@@ -23,8 +23,12 @@ class TrailSeeder extends Seeder
 
         Trail::insert([
             ['name' => 'Desenvolvimento Backend'],
-            ['name' => 'Desenvolvimento Full Stack'],
-            ['name' => 'Interconexão e Serviços de Redes (ISR)'],
+            ['name' => 'Desenvolvimento Full Stack (Web)'],
+            ['name' => 'Desenvolvimento Web (Node.JS)'],
+            ['name' => 'Interconexão e Serviçoes de Redes (ISR)'],
+            ['name' => 'Gerenciamento de Banco de Dados (SQL)'],
+            ['name' => 'Computação em Nuven (Cloud Computing)'],
+            ['name' => 'Administração de Sistemas (SysAdmin)'],
         ]);
     }
 }

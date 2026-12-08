@@ -14,8 +14,15 @@ class UserController extends Controller
      */
     public function show(Request $request)
     {
+        $user = $request->user();
+        $defaultAvatar = 'perfis/default_image.jpg';
+
+        if (!$user->avatar){
+            $user->avatar = $defaultAvatar;
+        };
+
         return response()->json([
-            'data' => $request->user()
+            'data' => $user,
         ], 200);
     }
 
@@ -64,7 +71,10 @@ class UserController extends Controller
     {
         $user = $request->user();
         //deletar imagens
-        Storage::disk('public')->delete($user->avatar);
+        if ($user->avatar && $user->avatar !== 'perfis/default_image.jpg'){
+            Storage::disk('public')->delete($user->avatar);
+        }
+
         //deletar todo o usuario
         $user->delete();
 

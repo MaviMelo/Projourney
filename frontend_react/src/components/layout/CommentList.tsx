@@ -35,7 +35,7 @@ export default function CommentList({ Courseid, currentUserId }: CommentListProp
     const [content, setContent] = useState('');
     const [loading, setLoading] = useState(true);
     const [sending, setSending] = useState(false);
-    
+
     const [editingId, setEditingId] = useState<number | null>(null);
     const [editContent, setEditContent] = useState('');
 
@@ -85,7 +85,7 @@ export default function CommentList({ Courseid, currentUserId }: CommentListProp
             const response = await apiFetch<CommentResponse>(`/comments/${id}`, {
                 method: 'PUT',
                 body: JSON.stringify({ content: editContent.trim() }),
-            }); 
+            });
 
             if (response.status === 'success' && response.data?.comment) {
                 setComments((prev) =>
@@ -109,8 +109,10 @@ export default function CommentList({ Courseid, currentUserId }: CommentListProp
     }
 
     return (
-        <div className="w-full">
-            <h2 className="text-xl font-semibold mb-4">Comentários</h2>
+        <div className="w-full flex-col space-y-1">
+            <h1 className="text-xl font-semibold mb-4">
+                🗩 Comentários
+            </h1>
 
             <form onSubmit={handleSubmit} className="mb-6">
                 <textarea
@@ -136,7 +138,10 @@ export default function CommentList({ Courseid, currentUserId }: CommentListProp
             ) : comments.length === 0 ? (
                 <p>Nenhum comentário ainda.</p>
             ) : (
-                <div className="space-y-4">
+                <div 
+                    className="space-y-4 w-full overflow-y-auto pr-1 custom-scrollbar"
+                    style={{ height: '400px', display: 'block' }}
+                >
                     {comments.map((comment) => (
                         <div
                             key={comment.id}
@@ -146,7 +151,7 @@ export default function CommentList({ Courseid, currentUserId }: CommentListProp
                                 <span className="font-semibold text-gray-800 dark:text-gray-200">
                                     {comment.user.name}
                                 </span>
-                                
+
                                 <div className="space-x-2 text-sm">
                                     <button
                                         onClick={() => {

@@ -18,85 +18,81 @@ export interface Course {
 
 // --- Componente: Card individual do curso (com estado próprio de expansão) ---
 const CourseCard: React.FC<{ course: Course; isCustomTrail: boolean; onRemove: (pivotId: number) => void }> = ({ course, isCustomTrail, onRemove }) => {
-  const [expanded, setExpanded] = useState(false);
+    const [expanded, setExpanded] = useState(false);
 
-  return (
-    <div className="courseCard">
-      {/* Cabeçalho do curso: apenas o botão de chevron alterna a expansão */}
-      <div className="courseCardHead">
-        <div className="courseCardHeadMain">
-          <div className="courseCardIcon">
-            <PlayCircle size={24} />
-          </div>
-          <div>
-            <h3 className="courseCardTitle">
-              {course.name}
-            </h3>
-            <span className="courseLevel">
-              {course.level}
-            </span>
-          </div>
-        </div>
-        <button
-          onClick={() => setExpanded(!expanded)}
-          aria-label="Ver mais detalhes do curso"
-          className={`courseCardToggle ${expanded ? 'isOpen' : ''}`}
-        >
-          <ChevronDown size={18} />
-        </button>
-      </div>
+    return (
+        <div className="courseCard">
+            {/* Cabeçalho do curso: apenas o botão de chevron alterna a expansão */}
+            <div className="courseCardHead">
+                <div className="courseCardHeadMain">
+                    <div className="courseCardIcon">
+                        <PlayCircle size={24} />
+                    </div>
+                    <div>
+                        <h3 className="courseCardTitle">
+                            {course.name}
+                        </h3>
+                        <span className="courseLevel">
+                            {course.level}
+                        </span>
+                    </div>
+                <div className="courseCardField">
+                    <StarRatingPage Courseid={course.id} />
+                </div>
+                </div>
+                <a
+                    href={course.link_course}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="courseCardLink"
+                >
+                    <span>Acessar aula</span>
+                    <ExternalLink size={16} />
+                </a>
+                <button
+                    onClick={() => setExpanded(!expanded)}
+                    aria-label="Ver mais detalhes do curso"
+                    className={`courseCardToggle ${expanded ? 'isOpen' : ''}`}
+                >
+                    <div className="courseCardFieldLabel">
+                        <span>🗩 Comentários</span>
+                        <ChevronDown size={18} />
+                    </div>
+                </button>
+            </div>
 
-      {/* Conteúdo expansível: link externo, remover, estrelas e comentários dentro do card */}
-      {expanded && (
-        <div className="courseCardBody">
-          <div className="courseCardActions">
-            <a
-              href={course.link_course}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="courseCardLink"
-            >
-              <span>Acessar aula</span>
-              <ExternalLink size={16} />
-            </a>
+            {/* Conteúdo expansível: link externo, remover, estrelas e comentários dentro do card */}
+            {expanded && (
+                <div className="courseCardBody">
+                    <div className="courseCardActions">
 
-            {isCustomTrail && course.pivot?.id && (
-              <button
-                onClick={() => course.pivot && onRemove(course.pivot.id)}
-                className="iconBtnDanger"
-                title="Remover curso da trilha"
-              >
-                <Trash2 size={18} />
-              </button>
+                        {isCustomTrail && course.pivot?.id && (
+                            <button
+                                onClick={() => course.pivot && onRemove(course.pivot.id)}
+                                className="iconBtnDanger"
+                                title="Remover curso da trilha"
+                            >
+                                <Trash2 size={18} />
+                            </button>
+                        )}
+                    </div>
+                    <div className="courseCardExtra">
+                        <div className="courseCardField">
+                            <CommentList Courseid={course.id} />
+                        </div>
+                    </div>
+
+                </div>
             )}
-          </div>
-
-          <div className="courseCardExtra">
-            <div className="courseCardField">
-              <div className="courseCardFieldLabel">
-                <Star size={20} className="iconGold" />
-                <span>Avaliar curso</span>
-              </div>
-              <StarRatingPage Courseid={course.id} />
-            </div>
-            <div className="courseCardField">
-              <div className="courseCardFieldLabel">
-                <MessageCircle size={20} className="iconInfo" />
-                <span>Comentários</span>
-              </div>
-              <CommentList Courseid={course.id} />
-            </div>
-          </div>
         </div>
-      )}
-    </div>
-  );
+    );
 };
 
 export default function AulasPage(): React.JSX.Element {
     const navigate = useNavigate();
     const { trailId } = useParams<{ trailId: string }>();
     const [courses, setCourses] = useState<Course[]>([]);
+    const [trailTitle, setTrailTitle] = useState<string>('');
     const [status, setStatus] = useState<'loading' | 'error' | 'success'>('loading');
 
     const [isOpenModal, setIsOpenModal] = useState<boolean>(false);
@@ -133,6 +129,7 @@ export default function AulasPage(): React.JSX.Element {
             }
 
             setCourses(trail.courses || []);
+            setTrailTitle(trail.title || '');
             setIsCustomTrail(trail.is_custom ?? trail.user_id !== null);
             setStatus('success');
 
@@ -282,7 +279,7 @@ export default function AulasPage(): React.JSX.Element {
                         <GraduationCap className="sectionIcon" />
                     </div>
                     <div>
-                        <h1 className="pageHeaderTitle">Conteúdo da Trilha</h1>
+                        <h1 className="pageHeaderTitle">{trailTitle}</h1>
                         <p className="pageHeaderText">Acesse as aulas abaixo e expanda seus conhecimentos.</p>
                     </div>
                 </div>

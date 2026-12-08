@@ -108,10 +108,13 @@ export default function Header() {
                 {isAuthenticated && (
                     <>
                         <SimpleLink to="/trilhas" onClick={closeMenu} className="block p-3 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                            Trilhas
+                           Adicionar Trilhas
+                        </SimpleLink>
+                        <SimpleLink to="/perfil" onClick={closeMenu} className="block p-3 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                           Minhas Trilhas
                         </SimpleLink>
                         <SimpleLink to="/dashboard" onClick={closeMenu} className="block p-3 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                            Dashboard
+                            Minha conta/perfil
                         </SimpleLink>
                         <button 
                             onClick={() => { closeMenu(); handleLogout(true); }}

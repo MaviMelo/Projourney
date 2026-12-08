@@ -34,6 +34,12 @@ class CourseSeeder extends Seeder
         ]);
 
         Course::create([
+            'name' => ' Administração Avançada de Sistemas Operacionais ',
+            'level' => 'avançado',
+            'link_course' => 'https://github.com/adrianohmf/ADM-Avan-ada-de-SO#administra%C3%A7%C3%A3o-avan%C3%A7ada-de-sistemas-operacionais',
+        ]);
+
+        Course::create([
             'name' => 'Curso Teste (p/ deletar)',
             'level' => 'básico',
             'link_course' => 'https://127.0.0.1:80',

@@ -54,14 +54,15 @@ const TrailCard: React.FC<{ trail: Trail; onSelect: (id: number) => void; isSele
 
       {/* Dropdown de cursos (expande ao clicar no ícone lateral) */}
       <button
-        onClick={(e) => {
-          e.stopPropagation();
+        type="button"
+        onClick={(y) => {
+          y.stopPropagation();
           setExpanded(!expanded);
         }}
         aria-label={expanded ? "Ocultar cursos da trilha" : "Mostrar cursos da trilha"}
         className={`trailCardToggle ${expanded ? 'isOpen' : ''}`}
       >
-        <ChevronRight size={16} />
+        <ChevronRight size={19} />
       </button>
 
       {expanded && courses.length > 0 && (

@@ -231,14 +231,17 @@ body {
     @apply border-cyan-400 p-4 rounded-lg bg-cyan-400/20 text-cyan-300 ring-2 ring-cyan-400
   }
 
-  .warningError {
-    color:#ffffff;
-    @apply flex items-center justify-center gap-2 p-3 m-2 bg-red-900/50 rounded-md
-  }
-
   .warningSuccess {
     color:#ffffff;
     @apply flex items-center justify-center gap-2  p-3 m-2 bg-green-900/50 rounded-md
+  }
+  .warningAlert {
+    color:#ffffff;
+    @apply flex items-center justify-center gap-2  p-3 m-2 bg-yellow-500/20 rounded-md
+  }
+  .warningError {
+    color:#ffffff;
+    @apply flex items-center justify-center gap-2 p-3 m-2 bg-red-900/50 rounded-md
   }
 
   .dropDown {
@@ -868,7 +871,7 @@ html.large-text button[aria-label="Abrir menu de acessibilidade"] + div button s
   .courseCardHead {
     background-color: rgba(255, 255, 255, 0.03);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    @apply flex items-center justify-between gap-4 p-5 cursor-pointer;
+    @apply flex items-center justify-between gap-4 p-2 cursor-pointer;
   }
 
   .courseCardHeadMain {

@@ -21,7 +21,7 @@ return new class extends Migration
             $table->enum('role', ['user', 'admin', 'root'])->default('user');
             $table->date('birth_date')->nullable();
             $table->string('phone', 30)->nullable();
-            $table->string('avatar')->default('perfis/imagemPerfil.png');
+            $table->string('avatar')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
