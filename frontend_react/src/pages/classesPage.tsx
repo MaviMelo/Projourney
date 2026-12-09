@@ -10,6 +10,8 @@ export interface Course {
     id: number;
     name: string;
     description: string,
+    provider: string,
+    language: string,
     level: 'básico' | 'intermediário' | 'avançado';
     link_course: string;
     pivot?: {
@@ -17,10 +19,18 @@ export interface Course {
     };
 }
 
+const loggedUser = JSON.parse(
+    localStorage.getItem('loggedUser') ?? 'null'
+);
+
+const currentUserId: number | undefined = loggedUser?.id;
+
+
 // --- Componente: Card individual do curso (com estado próprio de expansão) ---
 const CourseCard: React.FC<{ course: Course; isCustomTrail: boolean; onRemove: (pivotId: number) => void }> = ({ course, isCustomTrail, onRemove }) => {
     const [expanded, setExpanded] = useState(false);
 
+    
     return (
         <div className="courseCard">
             {/* Cabeçalho do curso: apenas o botão de chevron alterna a expansão */}
@@ -65,24 +75,35 @@ const CourseCard: React.FC<{ course: Course; isCustomTrail: boolean; onRemove: (
             {/* Conteúdo expansível: link externo, remover, estrelas e comentários dentro do card */}
             {expanded && (
                 <div className="courseCardBody">
+                    <div className="itemsJustify">
+                        <span className="courseCardTitle">
+                            {course.provider}
+                        </span>
+                        <div>
+                            <span className="">
+                                {course.language}
+                            </span>
+
+                            {isCustomTrail && course.pivot?.id && (
+                                <button
+                                    onClick={() => course.pivot && onRemove(course.pivot.id)}
+                                    className="iconBtnDanger"
+                                    title="Remover curso da trilha"
+                                >
+                                    <Trash2 size={18} />
+                                </button>
+                            )}
+                        </div>
+                    </div>
                     <div className="courseCardActions">
                         <span className="pageHeaderText">
                             {course.description}
                         </span>
 
-                        {isCustomTrail && course.pivot?.id && (
-                            <button
-                                onClick={() => course.pivot && onRemove(course.pivot.id)}
-                                className="iconBtnDanger"
-                                title="Remover curso da trilha"
-                            >
-                                <Trash2 size={18} />
-                            </button>
-                        )}
                     </div>
                     <div className="courseCardExtra">
                         <div className="courseCardField">
-                            <CommentList Courseid={course.id} />
+                            <CommentList Courseid={course.id} currentUserId={currentUserId} />
                         </div>
                     </div>
 

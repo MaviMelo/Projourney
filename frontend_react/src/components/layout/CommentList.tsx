@@ -31,6 +31,7 @@ interface CommentListProps {
 }
 
 export default function CommentList({ Courseid, currentUserId }: CommentListProps) {
+
     const [comments, setComments] = useState<Comment[]>([]);
     const [content, setContent] = useState('');
     const [loading, setLoading] = useState(true);
@@ -138,7 +139,7 @@ export default function CommentList({ Courseid, currentUserId }: CommentListProp
             ) : comments.length === 0 ? (
                 <p>Nenhum comentário ainda.</p>
             ) : (
-                <div 
+                <div
                     className="space-y-4 w-full overflow-y-auto pr-1 custom-scrollbar"
                     style={{ height: '400px', display: 'block' }}
                 >
@@ -151,24 +152,25 @@ export default function CommentList({ Courseid, currentUserId }: CommentListProp
                                 <span className="font-semibold text-gray-800 dark:text-gray-200">
                                     {comment.user.name}
                                 </span>
-
-                                <div className="space-x-2 text-sm">
-                                    <button
-                                        onClick={() => {
-                                            setEditingId(comment.id);
-                                            setEditContent(comment.content);
-                                        }}
-                                        className="text-blue-500 hover:underline"
-                                    >
-                                        Editar
-                                    </button>
-                                    <button
-                                        onClick={() => handleDelete(comment.id)}
-                                        className="text-red-500 hover:underline"
-                                    >
-                                        Deletar
-                                    </button>
-                                </div>
+                                {(currentUserId === comment.user_id) && (
+                                    <div className="space-x-2 text-sm">
+                                        <button
+                                            onClick={() => {
+                                                setEditingId(comment.id);
+                                                setEditContent(comment.content);
+                                            }}
+                                            className="text-blue-500 hover:underline"
+                                        >
+                                            Editar
+                                        </button>
+                                        <button
+                                            onClick={() => handleDelete(comment.id)}
+                                            className="text-red-500 hover:underline"
+                                        >
+                                            Deletar
+                                        </button>
+                                    </div>
+                                )}
                             </div>
 
                             {editingId === comment.id ? (

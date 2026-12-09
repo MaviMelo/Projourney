@@ -19,7 +19,7 @@ interface Course {
 interface Trail {
     id: number;
     name: string;
-    user_id: number | null; 
+    user_id: number | null;
     courses?: Course[];
     pivot?: {
         id: number;
@@ -45,7 +45,7 @@ export default function PerfilPage(): React.JSX.Element {
     const [newTrailName, setNewTrailName] = useState<string>('');
     const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
     const [statusUpdatingId, setStatusUpdatingId] = useState<number | null>(null);
-  const showAlert = (status: string, message: string) => {
+    const showAlert = (status: string, message: string) => {
         setAlert({ status, message });
         setTimeout(() => setAlert(null), 5000);
     };
@@ -54,10 +54,10 @@ export default function PerfilPage(): React.JSX.Element {
         const userData = localStorage.getItem('loggedUser');
         if (!userData) {
             navigate('/login');
-            return; 
+            return;
         }
         const loggedUser: User = JSON.parse(userData);
-        setUser(loggedUser); 
+        setUser(loggedUser);
 
         const loadProfileData = async () => {
             setStatus('loading');
@@ -67,17 +67,17 @@ export default function PerfilPage(): React.JSX.Element {
                 if (response.status !== 'success') {
                     throw new Error(response.message || 'Falha ao carregar dados do perfil.');
                 }
-                
+
                 // Extração direta ajustada para o formato { user, trails } retornado pelo controller
                 const responseData = response.data as { user?: User; trails?: Trail[] };
-                
+
                 if (responseData?.user) {
                     setUser(responseData.user);
                 }
-                
+
                 setTrails(responseData?.trails || []);
                 setStatus('success');
-                
+
             } catch (err) {
                 setFeedback(err instanceof Error ? err.message : 'Erro desconhecido.');
                 setStatus('error');
@@ -103,26 +103,26 @@ export default function PerfilPage(): React.JSX.Element {
             if (response.status !== 'success') {
                 throw new Error(response.message || 'Erro ao criar a trilha.');
             }
-        
-        // 1. Acessa os dados reais da model retornados dentro de response.data.data
-        const responseBody = response.data as { data?: Trail; message?: string };
-        const newTrailData = responseBody?.data;
 
-        if (!newTrailData) {
-            throw new Error('Dados da trilha não foram retornados pelo servidor.');
-        }
+            // 1. Acessa os dados reais da model retornados dentro de response.data.data
+            const responseBody = response.data as { data?: Trail; message?: string };
+            const newTrailData = responseBody?.data;
 
-        // O backend retorna os dados da trilha em response.data
-        const createdTrail: Trail = {
-            id: newTrailData.id,
-            name: newTrailData.name,
-            user_id: newTrailData.user_id,
-            courses: [],
-            pivot: { 
-                id: 0, 
-                progress: 'Inscrito' 
+            if (!newTrailData) {
+                throw new Error('Dados da trilha não foram retornados pelo servidor.');
             }
-        };
+
+            // O backend retorna os dados da trilha em response.data
+            const createdTrail: Trail = {
+                id: newTrailData.id,
+                name: newTrailData.name,
+                user_id: newTrailData.user_id,
+                courses: [],
+                pivot: {
+                    id: 0,
+                    progress: 'Inscrito'
+                }
+            };
 
             setTrails(prev => [createdTrail, ...prev]);
             setNewTrailName('');
@@ -294,10 +294,10 @@ export default function PerfilPage(): React.JSX.Element {
                                                 title="Alterar status da trilha"
                                                 className={`statusBadge ${statusClasses[trail.pivot.progress]}`}
                                             >
-                                                <option value="Inscrito">Inscrito</option>
-                                                <option value="Cursando">Cursando</option>
-                                                <option value="Suspenso">Suspenso</option>
-                                                <option value="Concluído">Concluído</option>
+                                                <option className="bg-white text-black" value="Inscrito">Inscrito</option>
+                                                <option className="bg-white text-black" value="Cursando">Cursando</option>
+                                                <option className="bg-white text-black" value="Suspenso">Suspenso</option>
+                                                <option className="bg-white text-black" value="Concluído">Concluído</option>
                                             </select>
                                         ) : (
                                             <span className={`statusBadge ${statusClasses['Inscrito']}`}>
