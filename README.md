@@ -20,12 +20,14 @@ O **ProJourney** é um projeto acadêmico desenvolvido por estudantes do curso d
 
 - Seguir trilhas de estudos;
 - Mural de cursos divulgados por instituições de ensino.
-
-## Recursos futuros:
-
 - Criar trilhas personalizadas com os cursos ofertados; 
 - Avaliar/comentar os cursos.
 
+## Recursos futuros:
+
+- Criar anotações dos cursos;
+- Curtir comentários;
+- Comentar comentários dos cursos. 
 ---
 
 ## Principais Dependências

@@ -574,7 +574,7 @@ html.large-text button[aria-label="Abrir menu de acessibilidade"] + div button s
     @apply flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 mt-4;
   }
 
-  .pageHeaderTitle {
+.pageHeaderTitle {
     color: hsl(var(--foreground));
     @apply text-4xl md:text-5xl font-bold mb-2;
   }

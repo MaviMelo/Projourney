@@ -14,6 +14,9 @@ class Course extends Model
         'name',
         'level',
         'link_course',
+        'description',
+        'provider',
+        'language',
         'user_id',
     ];
 
@@ -30,7 +33,7 @@ class Course extends Model
      */
     public function getIsCustomAttribute(): bool
     {
-        return !is_null($this->user_id);
+        return ! is_null($this->user_id);
     }
 
     public function user()
@@ -41,6 +44,8 @@ class Course extends Model
     public function trails()
     {
         return $this->belongsToMany(Trail::class, 'trail_courses', 'course_id', 'trail_id')
-                    ->withPivot('id');
+            ->withPivot('id', 'position')
+            ->orderByPivot('position')
+            ->orderByPivot('id');
     }
 }

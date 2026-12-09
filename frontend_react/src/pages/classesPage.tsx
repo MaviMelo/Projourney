@@ -9,6 +9,7 @@ import CommentList from '@/components/layout/CommentList';
 export interface Course {
     id: number;
     name: string;
+    description: string,
     level: 'básico' | 'intermediário' | 'avançado';
     link_course: string;
     pivot?: {
@@ -30,25 +31,25 @@ const CourseCard: React.FC<{ course: Course; isCustomTrail: boolean; onRemove: (
                     </div>
                     <div>
                         <h3 className="courseCardTitle">
-                            {course.name}
+
+                            <a
+                                href={course.link_course}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="courseCardLink"
+                            >
+                                <span>{course.name}</span>
+                                <ExternalLink size={16} />
+                            </a>
                         </h3>
                         <span className="courseLevel">
                             {course.level}
                         </span>
                     </div>
+                </div>
                 <div className="courseCardField">
                     <StarRatingPage Courseid={course.id} />
                 </div>
-                </div>
-                <a
-                    href={course.link_course}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="courseCardLink"
-                >
-                    <span>Acessar aula</span>
-                    <ExternalLink size={16} />
-                </a>
                 <button
                     onClick={() => setExpanded(!expanded)}
                     aria-label="Ver mais detalhes do curso"
@@ -65,6 +66,9 @@ const CourseCard: React.FC<{ course: Course; isCustomTrail: boolean; onRemove: (
             {expanded && (
                 <div className="courseCardBody">
                     <div className="courseCardActions">
+                        <span className="pageHeaderText">
+                            {course.description}
+                        </span>
 
                         {isCustomTrail && course.pivot?.id && (
                             <button
@@ -279,7 +283,7 @@ export default function AulasPage(): React.JSX.Element {
                         <GraduationCap className="sectionIcon" />
                     </div>
                     <div>
-                        <h1 className="pageHeaderTitle">{trailTitle}</h1>
+                        <h1 className="sectionTitle">{trailTitle}</h1>
                         <p className="pageHeaderText">Acesse as aulas abaixo e expanda seus conhecimentos.</p>
                     </div>
                 </div>

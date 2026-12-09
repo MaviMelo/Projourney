@@ -235,7 +235,7 @@ export default function PerfilPage(): React.JSX.Element {
         <div className="pageContainer">
             <header className="pageHeader">
                 <div>
-                    <h1 className="pageHeaderTitle">
+                    <h1 className="sectionTitle">
                         Olá, {user.name.split(' ')[0]}!
                     </h1>
                     <p className="pageHeaderText">

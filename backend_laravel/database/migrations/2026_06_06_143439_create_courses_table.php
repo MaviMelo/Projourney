@@ -13,9 +13,12 @@ return new class extends Migration
     {
         Schema::create('courses', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 150)->unique() ;
-            $table->enum('level', ['básico', 'intermediário', 'avançado']) ;
-            $table->string('link_course', 250)->index() ;
+            $table->string('name', 150)->unique();
+            $table->enum('level', ['básico', 'intermediário', 'avançado']);
+            $table->string('link_course', 250)->index();
+            $table->text('description')->nullable();
+            $table->string('provider', 120)->nullable();
+            $table->string('language', 80)->nullable();
             // NULL = Trilha do Sistema | Preenchido = Trilha Customizada do Usuário
             $table->foreignId('user_id')->nullable()->constrained('users')->cascadeOnDelete();
             // Evita que o *mesmo usuário* crie duas trilhas com o mesmo nome
@@ -34,4 +37,3 @@ return new class extends Migration
         Schema::dropIfExists('courses');
     }
 };
-

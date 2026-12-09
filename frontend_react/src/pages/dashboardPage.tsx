@@ -264,31 +264,24 @@ export default function DashboardPage() {
                                 <span className="text-xs text-slate-400 uppercase tracking-wider block">Telefone</span>
                                 <span className="text-slate-200 font-medium">{user.phone || 'Não informado'}</span>
                             </div>
-                            <div className="space-y-1">
-                                <span className="text-xs text-slate-400 uppercase tracking-wider block">Função (Role)</span>
-                                <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 capitalize">
-                                    {user.role || 'Usuário'}
-                                </span>
+                            <div className="warningAlert">
+                                <div>
+                                    <h3 className=""> ⚠️ Cadastros com conta do Google:</h3>
+                                    <p className="">
+                                        Para cadastros realizados com autenticação via contas do Google, é necessário criar sua senha. Caso ainda não tenha uma senha, você pode criá-la no campo 'Nova Senha' do formuláeio
+                                        <a
+                                            onClick={() => setIsEditModalOpen(true)}
+                                            className="linkGreen2"
+                                        >
+                                            '🖉 Editar Perfil'
+                                        </a>
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     )}
                 </div>
 
-                {/* Exclusão de conta/perfil */}
-                <div className="warningAlert">
-                    <div>
-                        <h3 className=""> ⚠️ Cadastros com conta do Google:</h3>
-                        <p className="">
-                            Para cadastros realizados com autenticação via contas do Google, é necessário criar sua senha. Caso ainda não tenha uma senha, você pode criá-la no campo 'Nova Senha' do formuláeio 
-                            <a
-                                onClick={() => setIsEditModalOpen(true)}
-                                className="linkGreen2"
-                            >
-                                '🖉 Editar Perfil'
-                            </a>
-                        </p>
-                    </div>
-                </div>
 
                 {/* Exclusão de conta/perfil */}
                 <div className="bg-rose-950/20 border border-rose-500/20 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

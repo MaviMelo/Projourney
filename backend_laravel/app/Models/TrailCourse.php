@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['trail_id', 'course_id'])]
+#[Fillable(['trail_id', 'course_id', 'position'])]
 class TrailCourse extends Model
 {
     protected $table = 'trail_courses';

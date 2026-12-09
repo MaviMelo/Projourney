@@ -1,13 +1,12 @@
 <?php
+
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['name', 'user_id'])]
+#[Fillable(['name', 'description', 'user_id'])]
 #[Hidden(['created_at', 'updated_at'])]
 class Trail extends Model
 {
@@ -21,7 +20,10 @@ class Trail extends Model
 
     public function courses()
     {
-        return $this->belongsToMany(Course::class, 'trail_courses', 'trail_id', 'course_id')->withPivot('id');
+        return $this->belongsToMany(Course::class, 'trail_courses', 'trail_id', 'course_id')
+            ->withPivot('id', 'position')
+            ->orderByPivot('position')
+            ->orderByPivot('id');
     }
 
     // Scopes úteis para filtrar

@@ -11,6 +11,7 @@ return new class extends Migration
         Schema::create('trails', function (Blueprint $table) {
             $table->id();
             $table->string('name', 150);
+            $table->text('description')->nullable();
             // NULL = Trilha do Sistema | Preenchido = Trilha Customizada do Usuário
             $table->foreignId('user_id')->nullable()->constrained('users')->cascadeOnDelete();
             // Evita que o *mesmo usuário* crie duas trilhas com o mesmo nome

@@ -13,9 +13,10 @@ return new class extends Migration
     {
         Schema::create('trail_courses', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('trail_id')->constrained('trails')->onDelete('cascade'); 
-            $table->foreignId('course_id')->constrained('courses')->onDelete('cascade'); 
-            $table->index(['trail_id', 'course_id']);  
+            $table->foreignId('trail_id')->constrained('trails')->onDelete('cascade');
+            $table->foreignId('course_id')->constrained('courses')->onDelete('cascade');
+            $table->unsignedInteger('position')->default(0);
+            $table->unique(['trail_id', 'course_id']);
             $table->timestamps();
         });
     }
