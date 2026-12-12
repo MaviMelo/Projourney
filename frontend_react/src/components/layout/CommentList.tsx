@@ -1,17 +1,14 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '@/lib/api';
-
-interface User {
-    id: number;
-    name: string;
-}
+import GetAvatarSrc from '@/components/layout/getAvatarSrc';
+import type { UserData } from '@/types';
 
 interface Comment {
     id: number;
     user_id: number;
     course_id: number;
     content: string;
-    user: User;
+    user: UserData;
 }
 
 interface CommentsResponse {
@@ -148,10 +145,18 @@ export default function CommentList({ Courseid, currentUserId }: CommentListProp
                             key={comment.id}
                             className="p-4 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900"
                         >
-                            <div className="flex justify-between items-center mb-2">
-                                <span className="font-semibold text-gray-800 dark:text-gray-200">
-                                    {comment.user.name}
-                                </span>
+
+                                <div className="flex justify-between items-center mb-2">
+                            <div className='itemsJustify'>
+                                    <img
+                                        src={`${comment.user.avatar_url}`}
+                                        alt={`Foto de ${comment.user.name}`}
+                                        className="w-10 h-10 rounded-2xl object-cover border-2 border-indigo-500/40 bg-slate-800 shadow-lg"
+                                    />
+                                    <span className="font-semibold text-gray-800 dark:text-gray-200">
+                                        {comment.user.name}
+                                    </span>
+                                </div>
                                 {(currentUserId === comment.user_id) && (
                                     <div className="space-x-2 text-sm">
                                         <button

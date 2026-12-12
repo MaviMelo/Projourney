@@ -231,6 +231,14 @@ docker compose up -d
 docker compose down          # preserva volumes (banco de dados)
 docker compose down -v       # remove volumes também (reset total)
 ```
+### Backup do banco de dados
+
+```bash
+    docker exec -it projourney-db mariadb-dump -u proj -p projourney > projourney.sql  # em seguida forneça a senha.
+
+    # restaurar o Banco de dados (popular o banco)
+    docker exec -i projourney-db mariadb -u proj -p projourney < projourney.sql  # em seguida forneça a senha.
+```
 
 ### Rebuild completo (após alterações de código)
 

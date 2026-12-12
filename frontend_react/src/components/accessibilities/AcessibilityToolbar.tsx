@@ -108,11 +108,11 @@ export default function AccessibilityToolbar() {
                   : 'bg-gray-800 text-white border-gray-600 hover:border-gray-400'
               }`}
             >
-              Texto Mais Grosso
+              Texto em Negrito
               <span className={`w-3 h-3 rounded-full ${boldText ? 'bg-white' : 'bg-gray-500'}`}></span>
             </button>
 
-            {/* NOVO: Ampliar Visão */}
+            {/* NOVO: Ampliar tamanho da fonte */}
             <button 
               onClick={() => setLargeText(!largeText)}
               className={`w-full flex items-center justify-between px-4 py-3 rounded-lg font-semibold transition-all border-2 ${
@@ -121,7 +121,7 @@ export default function AccessibilityToolbar() {
                   : 'bg-gray-800 text-white border-gray-600 hover:border-gray-400'
               }`}
             >
-              Ampliar Texto
+              Ampliar Fonte do Texto
               <span className={`w-3 h-3 rounded-full ${largeText ? 'bg-white' : 'bg-gray-500'}`}></span>
             </button>
             

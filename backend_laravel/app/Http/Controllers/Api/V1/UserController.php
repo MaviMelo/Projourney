@@ -32,7 +32,7 @@ class UserController extends Controller
     public function update(Request $request)
     {
         $user = $request->user();
-        $defaultAvatar = 'perfis/imagemPerfil.png';
+        $defaultAvatar = 'perfis/default_image.jpg';
 
         $validated = $request->validate([
             'name'       => ['sometimes', 'string', 'max:255'],

@@ -69,7 +69,7 @@ class User extends Authenticatable implements PasskeyUser
 
     public function getAvatarUrlAttribute(): string
     {
-        return asset('storage/' . ($this->avatar ?? 'perfis/imagemPerfil.png'));
+        return asset('storage/' . ($this->avatar ?? 'perfis/default_image.jpg'));
     }
 }
 

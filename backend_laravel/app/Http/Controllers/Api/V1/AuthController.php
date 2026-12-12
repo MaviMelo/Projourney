@@ -36,7 +36,7 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
             'birth_date' => $request->birth_date,
             'phone' => $request->phone,
-            // 'avatar' => 'perfis/default_image.png',
+            // 'avatar' => 'perfis/default_image.jpg',
         ]);
 
         Auth::login($user);
@@ -238,7 +238,7 @@ class AuthController extends Controller
                 'name' => $googleUser->getName(),
                 'email' => $googleUser->getEmail(),
                 'google_id' => $googleUser->getId(),
-                // 'avatar' => 'perfis/default_image.png',
+                // 'avatar' => 'perfis/default_image.jpg',
                 'email_verified_at' => now(),
             ]);
         }

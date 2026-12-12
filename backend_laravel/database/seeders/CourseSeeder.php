@@ -38,7 +38,7 @@ class CourseSeeder extends Seeder
                 'description' => 'Introdução interativa à linguagem Go, com sintaxe, tipos, funções, métodos, interfaces e concorrência. O conteúdo é gratuito. A página oficial não informa emissão de certificado. Informações verificadas em 08/12/2026; condições podem mudar.',
             ],
             [
-                'name' => 'Administração Avançada de Sistemas Operacionais',
+                'name' => 'Administração Avançada de Sistemas Operacionais (Profº. Adriano H. de Melo)',
                 'level' => 'avançado',
                 'link_course' => 'https://github.com/adrianohmf/ADM-Avan-ada-de-SO#administra%C3%A7%C3%A3o-avan%C3%A7ada-de-sistemas-operacionais',
                 'provider' => 'Material acadêmico no GitHub',
@@ -170,7 +170,7 @@ class CourseSeeder extends Seeder
                 'level' => 'intermediário',
                 'link_course' => 'https://kubernetes.io/docs/tutorials/kubernetes-basics/',
                 'provider' => 'Kubernetes',
-                'language' => 'Inglês',
+                'language' => 'Inglês; Português; Outros*.',
                 'description' => 'Tutorial oficial sobre clusters, implantações, pods, serviços, escalonamento e atualização de aplicações no Kubernetes. O conteúdo é gratuito e não inclui exames ou certificações CNCF. Informações verificadas em 08/12/2026; condições podem mudar.',
             ],
         ];

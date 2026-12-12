@@ -258,7 +258,7 @@ body {
   }
 
   .itemsJustify {
-    @apply relative flex items-center gap-2 p-2 justify-between !important;
+    @apply relative flex items-center gap-2  justify-between !important;
   }
 
   .itemsJustify2 {

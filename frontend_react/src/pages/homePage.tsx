@@ -24,7 +24,7 @@ export default function HomePage(): JSX.Element {
         {/* A classe centralize do seu CSS já resolve os espaçamentos e alinhamentos! */}
         <section className="centralize">
           <h1 className="textBanner">
-            Prepare-se para sua formação de forma inteligente
+            Ornanize seus estudos de forma inteligente
           </h1>
           <p className="textCard">
             Várias trilhas de cursos de tecnologia, redirecionamento para

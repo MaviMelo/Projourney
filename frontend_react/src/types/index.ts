@@ -1,5 +1,16 @@
 import type React from "react"
 
+export interface UserData {
+  id: number;
+  name?: string;
+  email?: string;
+  birth_date?: string;
+  phone?: string;
+  role?: string;
+  avatar?: string;
+  avatar_url?: string;
+}
+
 export interface TechArea {
   id: string
   label: string

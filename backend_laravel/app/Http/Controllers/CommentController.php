@@ -11,7 +11,7 @@ class CommentController extends Controller
 
     public function index(Request $request)
     {
-        $comments = Comment::with('user:id,name')
+        $comments = Comment::with('user:id,name,avatar')
             ->when($request->course_id, fn($q, $courseId) => $q->where('course_id', $courseId))
             ->latest()
             ->get();

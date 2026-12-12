@@ -4,20 +4,9 @@ import { apiFetch, initCsrf } from '@/lib/api';
 import ParticleBackground from "@/components/effects/particleBackground";
 import { useNavigate } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
+import GetAvatarSrc from '@/components/layout/getAvatarSrc';
+import type{ UserData } from '@/types';
 
-interface UserData {
-    id: number;
-    name: string;
-    email: string;
-    birth_date?: string;
-    phone?: string;
-    role?: string;
-    avatar?: string;
-    avatar_url?: string;
-}
-
-// Ajuste conforme a URL base do seu backend Laravel (sem o /api/v1)
-const STORAGE_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:8000';
 
 export default function DashboardPage() {
     const navigate = useNavigate();
@@ -44,12 +33,6 @@ export default function DashboardPage() {
         birth_date: '',
         phone: '',
     });
-
-    const getAvatarSrc = (userData: UserData | null) => {
-        if (userData?.avatar_url) return userData.avatar_url;
-        const path = userData?.avatar || 'perfis/default_image.jpg';
-        return `${STORAGE_URL}/storage/${path}`;
-    };
 
     const fetchUser = async () => {
         setLoading(true);
@@ -212,7 +195,7 @@ export default function DashboardPage() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                     <div className="flex items-center gap-4">
                         <img
-                            src={getAvatarSrc(user)}
+                            src={GetAvatarSrc(user)}
                             alt={`Foto de ${user?.name}`}
                             className="w-16 h-16 rounded-2xl object-cover border-2 border-indigo-500/40 bg-slate-800 shadow-lg"
                         />
@@ -328,7 +311,7 @@ export default function DashboardPage() {
                             <div className="flex items-center gap-4 pb-2">
                                 <div className="relative group">
                                     <img
-                                        src={avatarPreview || getAvatarSrc(user)}
+                                        src={avatarPreview || GetAvatarSrc(user)}
                                         alt="Preview do avatar"
                                         className="w-20 h-20 rounded-2xl object-cover border border-slate-700 bg-slate-800"
                                     />
