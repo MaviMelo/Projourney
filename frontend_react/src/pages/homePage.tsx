@@ -6,7 +6,7 @@ import SimpleLink from "../components/common/simpleLink";
 export default function HomePage(): JSX.Element {
   return (
     // Um container flexível para empurrar o conteúdo para o centro
-    <div className="flex flex-col min-h-[calc(100vh-80px)]"> 
+    <div className="flex flex-col min-h-[calc(100vh-80px)]">
       {/* Nota: 80px é a altura (h-20) do seu header, para o cálculo dar exato */}
 
       {/* Botões Superiores */}
@@ -24,7 +24,7 @@ export default function HomePage(): JSX.Element {
         {/* A classe centralize do seu CSS já resolve os espaçamentos e alinhamentos! */}
         <section className="centralize">
           <h1 className="textBanner">
-            Ornanize seus estudos de forma inteligente
+            Organize seus estudos de forma inteligente
           </h1>
           <p className="textCard">
             Várias trilhas de cursos de tecnologia, redirecionamento para
